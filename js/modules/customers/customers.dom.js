@@ -11,6 +11,7 @@ export const DOMRefs = {
             loaderAddCustomer: $("loaderAddCustomer"),
             loaderCustomers: $("loaderCustomers"),
             btnAddNewCustomer: $("btnAddNewCustomer"),
+            txtCustomerEmail: $("txtCustomerEmail"),
             txtCustomerPhone: $("txtCustomerPhone"),
             txtCustomerDUI: $("txtCustomerDUI"),
             txtSearchData: $("txtSearchData"),
@@ -49,11 +50,13 @@ export const insertCustomers = (container, customers, onActions, tableCustomers)
         customers.forEach(customer => {
             const tr = document.createElement("tr");
             const tdName = document.createElement("td");
+            const tdEmail = document.createElement("td");
             const tdDui = document.createElement("td");
             const tdPhone = document.createElement("td");
             const tdActions = document.createElement("td");
 
             tdName.textContent = customer.fullName;
+            tdEmail.textContent = customer.email ?? '';
             tdDui.textContent = customer.dui;
             tdPhone.textContent = customer.personalPhone;
 
@@ -64,7 +67,7 @@ export const insertCustomers = (container, customers, onActions, tableCustomers)
 
             actionButton.addEventListener('click', (e) => onActions(e, customer));
 
-            tr.append(tdName, tdDui, tdPhone, tdActions);
+            tr.append(tdName, tdEmail, tdDui, tdPhone, tdActions);
             fragment.appendChild(tr);
         });
     }
@@ -74,6 +77,7 @@ export const insertCustomers = (container, customers, onActions, tableCustomers)
 export const fillCustomerForm = (customer) => {
     fillForm('#frmCustomers', {
         txtFullName: customer.fullName,
+        txtCustomerEmail: customer.email,
         txtCustomerDUI: customer.dui,
         txtCustomerPhone: customer.personalPhone
     });

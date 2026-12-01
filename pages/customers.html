@@ -35,6 +35,11 @@
                     <input type="text" class="txtInputs" id="txtFullName" name="txtFullName" required maxlength="75">
                 </div>
                 <div class="formGroup">
+                    <label for="txtCustomerEmail" class="lblInputs">Correo electrónico</label>
+                    <input type="email" class="txtInputs" id="txtCustomerEmail" name="txtCustomerEmail"
+                        autocomplete="email" required maxlength="254">
+                </div>
+                <div class="formGroup">
                     <label for="txtCustomerDUI" class="lblInputs">DUI</label>
                     <input type="text" class="txtInputs" id="txtCustomerDUI" name="txtCustomerDUI" required
                         maxlength="10">
@@ -79,6 +84,7 @@
                     <thead>
                         <tr>
                             <th>Nombre completo</th>
+                            <th>Correo</th>
                             <th>DUI</th>
                             <th>Teléfono</th>
                             <th>Acciones</th>

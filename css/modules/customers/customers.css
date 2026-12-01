@@ -57,7 +57,7 @@
         display: grid;
         position: relative;
         grid-template-columns: 1fr auto;
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto auto auto;
         gap: 12px;
         background-color: var(--bg-color-white);
         padding: 20px;
@@ -98,10 +98,14 @@
     }
 
     .table tbody tr td:nth-child(2)::before {
-        content: "DUI: ";
+        content: "Correo: ";
     }
 
     .table tbody tr td:nth-child(3)::before {
+        content: "DUI: ";
+    }
+
+    .table tbody tr td:nth-child(4)::before {
         content: "Teléfono: ";
     }
 
@@ -122,7 +126,7 @@
         color: var(--text-color);
     }
 
-    /* DUI - segunda fila */
+    /* Correo - segunda fila */
     .table tbody tr td:nth-child(2) {
         grid-column: 1 / -1;
         grid-row: 2;
@@ -130,7 +134,7 @@
         color: var(--text-color-secondary);
     }
 
-    /* Teléfono - tercera fila */
+    /* DUI - tercera fila */
     .table tbody tr td:nth-child(3) {
         grid-column: 1 / -1;
         grid-row: 3;
@@ -138,18 +142,26 @@
         color: var(--text-color-secondary);
     }
 
-    /* Acciones - esquina superior derecha */
+    /* Teléfono - cuarta fila */
     .table tbody tr td:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        font-weight: var(--font-weight-regular);
+        color: var(--text-color-secondary);
+    }
+
+    /* Acciones - esquina superior derecha */
+    .table tbody tr td:nth-child(5) {
         grid-column: 2;
         grid-row: 2;
     }
 
-    .table tbody tr td:nth-child(4)::before {
+    .table tbody tr td:nth-child(5)::before {
         display: none;
     }
 
     /* Ajustar botón de acciones */
-    .table tbody tr td:nth-child(4) .actionButton {
+    .table tbody tr td:nth-child(5) .actionButton {
         padding: 8px 12px;
     }
 }

@@ -1,5 +1,5 @@
 import { highlightAndFocus } from '../../utils/dom.js';
-import { isValidDui, isValidFullName, isValidPhone } from '../../utils/validators.js';
+import { isValidDui, isValidEmail, isValidFullName, isValidPhone } from '../../utils/validators.js';
 
 export const validateCustomer = (data) => {
     const fullName = data.fullName || '';
@@ -11,6 +11,10 @@ export const validateCustomer = (data) => {
     if (!isValidFullName(fullName)) {
         highlightAndFocus('txtFullName');
         return 'El nombre contiene caracteres no válidos';
+    }
+    if (!isValidEmail(data.email)) {
+        highlightAndFocus('txtCustomerEmail');
+        return 'El correo electrónico no es válido';
     }
     if (!isValidPhone(data.personalPhone)) {
         highlightAndFocus('txtCustomerPhone');
@@ -26,6 +30,7 @@ export const validateCustomer = (data) => {
 export const mapCustomerForm = (formData) => {
     return {
         fullName: formData.txtFullName,
+        email: formData.txtCustomerEmail,
         dui: formData.txtCustomerDUI,
         personalPhone: formData.txtCustomerPhone
     };
