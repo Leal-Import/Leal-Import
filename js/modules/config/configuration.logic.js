@@ -63,6 +63,7 @@ export const getPrivilegeNameInSpanish = (privilegeName) => {
         "WRITE_TICKETING": "Administrar Boletería",
         "READ_TICKET_ORDERS": "Consultar Órdenes de Boletos",
         "WRITE_TICKET_SALES": "Registrar Ventas de Boletos",
+        "CANCEL_TICKET_SALES": "Cancelar Ventas de Boletos",
         "VALIDATE_TICKETS": "Validar Boletos",
         "MANAGE_SECURITY": "Gestionar Seguridad",
         "MANAGE_CONFIG": "Gestionar Configuración",
